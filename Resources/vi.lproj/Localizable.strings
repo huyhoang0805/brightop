@@ -1,0 +1,60 @@
+/* Displays */
+"Built-in display" = "Màn hình MacBook";
+"Display %lld" = "Màn hình %lld";
+"Brightness, %@" = "Độ sáng, %@";
+"Volume, %@" = "Âm lượng, %@";
+"Reading brightness…" = "Đang đọc độ sáng…";
+"This display does not answer DDC commands. Turn on DDC/CI in the display's own menu, or connect it directly by USB-C." = "Màn hình này không nhận lệnh DDC. Thử bật DDC/CI trong menu của màn hình, hoặc cắm thẳng bằng USB-C.";
+
+/* System */
+"System" = "Hệ thống";
+"Apps %@ · System %@" = "App %1$@ · Hệ thống %2$@";
+"%@ · Swap %@" = "%1$@ · Swap %2$@";
+"High" = "Căng";
+"Critical" = "Quá tải";
+"Disk" = "Ổ đĩa";
+"%@ free" = "%@ trống";
+"%@ of %@ used" = "Đã dùng %1$@ của %2$@";
+"Almost full" = "Sắp đầy";
+"Network" = "Mạng";
+"Download" = "Tải xuống";
+"Upload" = "Tải lên";
+"%@ · %lld sec ago" = "%1$@ · %2$lld giây trước";
+
+/* Claude */
+"Not running" = "Không chạy";
+"No Claude Code session is open." = "Không có phiên Claude Code nào đang mở.";
+"Session %lld" = "Phiên %lld";
+"and %lld more" = "và %lld phiên khác";
+"Running" = "Đang chạy";
+"Needs you" = "Chờ bạn";
+"Idle" = "Rảnh";
+"✳︎ %lld · %lld waiting" = "✳︎ %1$lld · chờ %2$lld";
+"Tokens" = "Token";
+"In" = "Vào";
+"Out" = "Ra";
+"All today" = "Cả hôm nay";
+"7 days" = "7 ngày";
+"Reading token logs…" = "Đang đọc nhật ký token…";
+"Claude Code tokens on this Mac. Input includes tokens read back from the cache." = "Token của Claude Code trên máy này. \"Vào\" gồm cả phần đọc lại từ cache.";
+"5-hour limit" = "Hạn mức 5 giờ";
+"Weekly limit" = "Hạn mức tuần";
+"Resets in %@" = "Reset sau %@";
+"Saved by Claude Code %@ ago." = "Số liệu Claude Code lưu %@ trước.";
+"Limits: Claude Code has not saved numbers for the current period." = "Hạn mức: Claude Code chưa lưu số mới cho chu kỳ này.";
+
+/* Durations */
+"under 1 min" = "dưới 1 phút";
+"%lld min" = "%lld phút";
+"%lld hr" = "%lld giờ";
+"%lld days" = "%lld ngày";
+
+/* Settings */
+"Show in the menu bar" = "Hiện trên thanh menu";
+"Running Claude sessions" = "Số phiên Claude đang chạy";
+"Open at login" = "Mở cùng máy";
+"Settings" = "Cài đặt";
+"Refresh" = "Làm mới";
+"Rescan displays and refresh" = "Quét lại màn hình và số liệu";
+"Quit" = "Thoát";
+"Quit Brightop" = "Thoát Brightop";

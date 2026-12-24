@@ -1,0 +1,5 @@
+.build/
+.swiftpm/
+Brightop.app/
+*.zip
+.DS_Store
