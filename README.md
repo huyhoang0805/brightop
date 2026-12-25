@@ -2,29 +2,32 @@
 
 # Brightop
 
-Display brightness, system load, disk clean-up, fan speed and Claude Code activity in one macOS menu bar panel.
+**A macOS menu bar app for developers: free up disk space, set fan speed and display brightness, and keep an eye on Claude Code.**
 
-[Tiếng Việt](README.vi.md)
+pnpm stores, old builds and app caches fill a Mac quietly, and macOS files much of it under "System Data". Brightop shows what is there, how much deleting it really frees, and removes what you tick. No more pasting `rm -rf` commands into Terminal.
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/panel-en-dark.png">
-  <img src="docs/panel-en-light.png" width="350" alt="Brightop panel with brightness sliders, CPU, RAM, disk, network, fan and Claude Code sessions (sample data)">
-</picture>
+[Tiếng Việt](README.vi.md) · [Download](../../releases) · [Build from source](#build-from-source)
 
-- **Displays:** brightness for the built-in screen and for external monitors, plus monitor volume where the monitor supports it.
+<p>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/panel-en-dark.png">
+    <img src="docs/panel-en-light.png" width="270" align="top" alt="Brightop panel with brightness sliders, CPU, RAM, disk, network, fan and Claude Code sessions (sample data)">
+  </picture>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/disk-en-dark.png">
+    <img src="docs/disk-en-light.png" width="500" align="top" alt="Brightop disk window listing package manager, app and project leftovers with their sizes (sample data)">
+  </picture>
+</p>
+
+- **[Disk clean-up](#disk-clean-up):** finds caches, old builds, `node_modules` and other leftovers. Each item says whether it is safe to delete, and files in use are left alone.
+- **[Fan](#fan-control):** chip temperature and fan speed, with a slider to set the speed yourself. New, so please read its limits first.
+- **Displays:** brightness for the built-in screen and external monitors, plus monitor volume where supported.
 - **System:** CPU with a 3-minute graph, RAM and swap, disk space, network speed.
-- **Disk clean-up:** finds caches, old builds and other leftovers, and deletes the ones you tick.
-- **Fan:** chip temperature and fan speed, with an optional slider to set the speed yourself.
-- **Claude Code:** which sessions are running, idle or waiting for you, tokens used today and over 7 days per model, and plan limits when Claude Code has saved current numbers.
+- **Claude Code:** which sessions are running, idle or waiting for you, tokens used today and over 7 days, and plan limits when Claude Code has saved them.
 
-English and Vietnamese, following your system language.
+No network requests, no tracking. In English and Vietnamese, following your system language.
 
 ## Disk clean-up
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/disk-en-dark.png">
-  <img src="docs/disk-en-light.png" width="600" alt="Brightop disk window listing package manager, app and project leftovers with their sizes (sample data)">
-</picture>
 
 Choose **Clean up disk…** in the panel. The scan only reads. Nothing is deleted until you tick it and confirm.
 

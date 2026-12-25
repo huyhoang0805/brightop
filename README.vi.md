@@ -2,29 +2,32 @@
 
 # Brightop
 
-Chỉnh độ sáng màn hình, xem tải máy, dọn ổ đĩa, chỉnh quạt và theo dõi Claude Code trong một bảng trên thanh menu macOS.
+**App trên thanh menu macOS dành cho dev: dọn ổ đĩa, chỉnh quạt và độ sáng màn hình, theo dõi Claude Code.**
 
-[English](README.md)
+Kho pnpm, bản build cũ và cache của app âm thầm làm đầy máy, còn macOS gộp nhiều thứ trong đó vào "Dữ liệu hệ thống". Brightop chỉ ra từng thứ, cho biết xoá đi thật sự lấy lại được bao nhiêu, rồi xoá những mục bạn chọn. Không cần dán từng lệnh `rm -rf` vào Terminal nữa.
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/panel-vi-dark.png">
-  <img src="docs/panel-vi-light.png" width="350" alt="Bảng Brightop với thanh độ sáng, CPU, RAM, ổ đĩa, mạng, quạt và các phiên Claude Code (dữ liệu mẫu)">
-</picture>
+[English](README.md) · [Tải về](../../releases) · [Tự build](#tự-build)
 
+<p>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/panel-vi-dark.png">
+    <img src="docs/panel-vi-light.png" width="270" align="top" alt="Bảng Brightop với thanh độ sáng, CPU, RAM, ổ đĩa, mạng, quạt và các phiên Claude Code (dữ liệu mẫu)">
+  </picture>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/disk-vi-dark.png">
+    <img src="docs/disk-vi-light.png" width="500" align="top" alt="Cửa sổ ổ đĩa của Brightop liệt kê phần thừa của trình quản lý gói, app và dự án kèm dung lượng (dữ liệu mẫu)">
+  </picture>
+</p>
+
+- **[Dọn ổ đĩa](#dọn-ổ-đĩa):** tìm cache, bản build cũ, `node_modules` và file thừa. Mỗi mục ghi rõ xoá có an toàn không, và file đang dùng được giữ lại.
+- **[Quạt](#chỉnh-quạt):** nhiệt độ chip và tốc độ quạt, có thanh kéo để tự chỉnh. Phần này còn mới, hãy đọc phần giới hạn trước.
 - **Màn hình:** độ sáng cho màn hình máy và màn hình rời, thêm âm lượng nếu màn hình rời hỗ trợ.
 - **Hệ thống:** CPU kèm biểu đồ 3 phút, RAM và swap, dung lượng ổ đĩa, tốc độ mạng.
-- **Dọn ổ đĩa:** tìm cache, bản build cũ và file thừa, rồi xoá những mục bạn chọn.
-- **Quạt:** nhiệt độ chip và tốc độ quạt, có thể bật thêm thanh kéo để tự chỉnh tốc độ.
-- **Claude Code:** phiên nào đang chạy, đang rảnh hay đang chờ bạn; token hôm nay và 7 ngày theo từng model; hạn mức khi Claude Code đã lưu số mới.
+- **Claude Code:** phiên nào đang chạy, đang rảnh hay đang chờ bạn; token hôm nay và 7 ngày; hạn mức khi Claude Code đã lưu.
 
-Có tiếng Việt và tiếng Anh, theo ngôn ngữ của máy.
+Không gửi gì qua mạng, không theo dõi. Có tiếng Việt và tiếng Anh, theo ngôn ngữ của máy.
 
 ## Dọn ổ đĩa
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/disk-vi-dark.png">
-  <img src="docs/disk-vi-light.png" width="600" alt="Cửa sổ ổ đĩa của Brightop liệt kê phần thừa của trình quản lý gói, app và dự án kèm dung lượng (dữ liệu mẫu)">
-</picture>
 
 Bấm **Dọn dẹp ổ đĩa…** trong bảng. Lúc quét app chỉ đọc. Không có gì bị xoá cho tới khi bạn chọn và xác nhận.
 
