@@ -6,13 +6,14 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 
-VERSION="1.0.0"
+VERSION="1.1.0"
 APP="Brightop.app"
 
-swift build -c release
+swift build -c release --product Brightop
+swift build -c release --product BrightopFanHelper
 rm -rf "$APP"
 mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources"
-cp .build/release/Brightop "$APP/Contents/MacOS/"
+cp .build/release/Brightop .build/release/BrightopFanHelper "$APP/Contents/MacOS/"
 cp -R Resources/ "$APP/Contents/Resources/"
 cat > "$APP/Contents/Info.plist" <<PLIST
 <?xml version="1.0" encoding="UTF-8"?>
@@ -32,6 +33,7 @@ cat > "$APP/Contents/Info.plist" <<PLIST
 </dict>
 </plist>
 PLIST
+codesign --force --sign - "$APP/Contents/MacOS/BrightopFanHelper"
 codesign --force --sign - "$APP"
 echo "Built $PWD/$APP"
 

@@ -1,3 +1,4 @@
+import BrightopCore
 import SwiftUI
 
 enum Severity {
@@ -26,10 +27,6 @@ extension Color {
     }
 }
 
-/// Looks up interface text. The English text is the key, translations live in Resources/*.lproj,
-/// and anything untranslated shows in English.
-func L(_ key: String.LocalizationValue) -> String { String(localized: key) }
-
 enum Format {
     static func percent(_ value: Double) -> String { "\(Int((value * 100).rounded()))%" }
 
@@ -45,6 +42,12 @@ enum Format {
 
     /// Disk in decimal units, like Finder.
     static func disk(_ bytes: Int64) -> String { "\(number(Double(bytes) / 1e9, digits: 0)) GB" }
+
+    /// Files in decimal units, like Finder.
+    static func size(_ bytes: Int64) -> String {
+        if bytes >= 1_000_000_000 { return "\(number(Double(bytes) / 1e9)) GB" }
+        return bytes >= 1_000_000 ? "\(number(Double(bytes) / 1e6, digits: 0)) MB" : bytes > 0 ? L("under 1 MB") : "0 MB"
+    }
 
     static func rate(_ bytesPerSecond: Double) -> String {
         bytesPerSecond >= 1e6 ? "\(number(bytesPerSecond / 1e6)) MB/s" : "\(number(bytesPerSecond / 1e3, digits: 0)) KB/s"

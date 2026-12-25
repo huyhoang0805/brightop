@@ -1,3 +1,4 @@
+import BrightopCore
 import ServiceManagement
 import SwiftUI
 
@@ -10,16 +11,29 @@ struct PanelView: View {
     @ObservedObject var displays: DisplayStore
     let system: SystemStore
     let claude: ClaudeStore
+    let storage: StorageStore
+    @ObservedObject var fan: FanStore
+    let openStorage: () -> Void
+    /// With several displays and all cards the panel can outgrow a 13-inch screen; then it scrolls.
+    var maximumHeight = CGFloat.infinity
 
     var body: some View {
+        ViewThatFits(in: .vertical) {
+            cards
+            ScrollView { cards }
+        }
+        .frame(width: 350).frame(maxHeight: maximumHeight)
+    }
+
+    private var cards: some View {
         VStack(spacing: 10) {
             ForEach(displays.displays) { DisplayCard(display: $0) }
-            SystemCard(system: system)
+            SystemCard(system: system, storage: storage, openStorage: openStorage)
+            if !fan.fans.isEmpty { FanCard(fan: fan) }
             ClaudeCard(claude: claude)
-            FooterBar(displays: displays, claude: claude)
+            FooterBar(displays: displays, claude: claude, fan: fan)
         }
         .padding(12)
-        .frame(width: 350)
     }
 }
 
@@ -47,6 +61,8 @@ private struct DisplayCard: View {
 
 private struct SystemCard: View {
     @ObservedObject var system: SystemStore
+    @ObservedObject var storage: StorageStore
+    let openStorage: () -> Void
 
     var body: some View {
         let now = system.now
@@ -81,6 +97,21 @@ private struct SystemCard: View {
                     .frame(maxWidth: .infinity, alignment: .leading)
                 }
             }
+            Button(action: openStorage) {
+                HStack(spacing: 6) {
+                    Image(systemName: "sparkles").foregroundStyle(.secondary)
+                    Text(L("Clean up disk…"))
+                    Spacer()
+                    if let freed = storage.safelyFreed, freed > 0 {
+                        Text(L("\(Format.size(freed)) safe to delete")).foregroundStyle(.secondary)
+                    }
+                    Image(systemName: "chevron.right").font(.system(size: 9, weight: .semibold)).foregroundStyle(.secondary)
+                }
+                .font(.system(size: 12)).padding(.horizontal, 10).padding(.vertical, 7)
+                .background(RoundedRectangle(cornerRadius: 8).fill(Color.primary.opacity(0.07)))
+                .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
         }
     }
 
@@ -91,6 +122,45 @@ private struct SystemCard: View {
         }
         .accessibilityElement(children: .ignore)
         .accessibilityLabel("\(label) \(Format.rate(value))")
+    }
+}
+
+private struct FanCard: View {
+    @ObservedObject var fan: FanStore
+
+    var body: some View {
+        Card(title: L("Fan"), trailing: status) {
+            if fan.isHelperReady {
+                Picker("", selection: Binding(get: { fan.level == nil ? 0 : 1 }, set: { fan.set($0 == 0 ? nil : fan.level ?? current) })) {
+                    Text(L("Automatic")).tag(0)
+                    Text(L("Manual")).tag(1)
+                }
+                .pickerStyle(.segmented).labelsHidden()
+                if let level = fan.level {
+                    CapsuleSlider(label: L("Fan speed"), icon: "fan.fill", value: level) { fan.set($0) }
+                    if fan.isBoosted { note(L("The chip is hot, so the fan runs faster than you chose.")) }
+                }
+            } else {
+                note(L("macOS controls the fan. To set the speed yourself, Brightop needs a small helper with administrator rights."))
+                Button(L("Turn on fan control…")) { fan.install() }.controlSize(.small)
+            }
+            if let problem = fan.problem { note(problem) }
+        }
+    }
+
+    private var status: String {
+        let speeds = fan.fans.map { $0.speed < 1 ? L("off") : L("\(Format.number($0.speed, digits: 0)) rpm") }.joined(separator: " / ")
+        return ([fan.temperature.map { "\(Int($0.rounded())) °C" }].compactMap { $0 } + [speeds]).joined(separator: " · ")
+    }
+
+    /// Switching to manual starts at the speed the fan has now, but not below a third.
+    private var current: Double {
+        guard let first = fan.fans.first else { return 0.35 }
+        return min(1, max(0.35, (first.speed - first.minimum) / (first.maximum - first.minimum)))
+    }
+
+    private func note(_ text: String) -> some View {
+        Text(text).font(.system(size: 11)).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
     }
 }
 
@@ -202,6 +272,7 @@ private struct SessionRow: View {
 private struct FooterBar: View {
     let displays: DisplayStore
     let claude: ClaudeStore
+    let fan: FanStore
     @AppStorage(Preference.cpu) private var showCPU = true
     @AppStorage(Preference.memory) private var showMemory = true
     @AppStorage(Preference.claude) private var showClaude = true
@@ -218,6 +289,10 @@ private struct FooterBar: View {
                 }
                 Divider()
                 Toggle(L("Open at login"), isOn: Binding(get: { opensAtLogin }, set: setLogin))
+                if FanStore.isHelperInstalled {
+                    Divider()
+                    Button(L("Remove the fan helper…")) { fan.uninstall() }
+                }
             } label: { Image(systemName: "gearshape") }
                 .menuStyle(.borderlessButton).menuIndicator(.hidden).fixedSize()
                 .help(L("Settings")).accessibilityLabel(L("Settings"))

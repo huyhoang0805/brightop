@@ -1,4 +1,5 @@
 import AppKit
+import BrightopCore
 import Combine
 
 final class DisplayItem: ObservableObject, Identifiable {
