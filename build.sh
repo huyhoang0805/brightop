@@ -14,6 +14,7 @@ swift build -c release --product BrightopFanHelper
 rm -rf "$APP"
 mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources"
 cp .build/release/Brightop .build/release/BrightopFanHelper "$APP/Contents/MacOS/"
+strip -S "$APP/Contents/MacOS/"*   # debug symbols hold the folder names of the Mac that built it
 cp -R Resources/ "$APP/Contents/Resources/"
 cat > "$APP/Contents/Info.plist" <<PLIST
 <?xml version="1.0" encoding="UTF-8"?>
